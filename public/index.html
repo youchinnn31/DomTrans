@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM Transfer</title>
+  <link rel="stylesheet" href="/replay.css">
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/replay.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>DOM Transfer</h1>
+    <form id="navigate">
+      <label for="url">URL</label>
+      <input id="url" type="url" maxlength="4096" placeholder="https://example.com/" autocomplete="url" required>
+      <button type="submit" disabled>表示</button>
+    </form>
+    <p id="status" role="status">代理サーバに接続しています</p>
+  </header>
+  <main>
+    <section id="viewport" aria-label="再構築したページ">
+      <p id="placeholder">URL を入力すると、ここに再構築したページを表示します。</p>
+    </section>
+    <aside aria-labelledby="metrics-title">
+      <h2 id="metrics-title">計測ログ</h2>
+      <p id="target" aria-label="対象 URL">—</p>
+      <dl>
+        <div><dt>Full Snapshot</dt><dd data-metric="fullSnapshotBytes">—</dd></div>
+        <div><dt>LCP</dt><dd data-metric="lcpMs">—</dd></div>
+        <div><dt>画像数</dt><dd data-metric="imageCount">—</dd></div>
+        <div><dt>イベント合計</dt><dd data-metric="eventTransferBytes">—</dd></div>
+        <div><dt>外部リソース合計</dt><dd data-metric="externalResourceBytes">—</dd></div>
+        <div><dt>採用データ</dt><dd data-metric="archiveBytes">—</dd></div>
+        <div><dt>転送量合計</dt><dd data-metric="totalTransferBytes">—</dd></div>
+        <div><dt>DOM 取得時間</dt><dd data-metric="domAcquisitionMs">—</dd></div>
+        <div><dt>DOM 再構築時間</dt><dd data-metric="domReconstructionMs">—</dd></div>
+        <div><dt>イベント数</dt><dd data-metric="eventCount">—</dd></div>
+      </dl>
+    </aside>
+  </main>
+</body>
+</html>
